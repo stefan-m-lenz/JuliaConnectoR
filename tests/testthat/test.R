@@ -465,6 +465,21 @@ test_that("Echo: List with NULL elements", {
 })
 
 
+test_that("Echo: List with NA names", {
+   x <- list(1, 2)
+   names(x)[1] <- "a"
+   expect_identical(juliaEcho(x), x)
+
+   y <- list(1, 2)
+   names(y) <- c(NA_character_, NA_character_)
+   expect_identical(juliaEcho(y), y)
+
+   z <- list(1, 2, 3)
+   names(z) <- c("", NA_character_, "c")
+   expect_identical(juliaEcho(z), z)
+})
+
+
 test_that("Mutable struct usable by reference", {
    juliaEval('mutable struct TestMutableStruct
                 x::Int
