@@ -468,15 +468,15 @@ test_that("Echo: List with NULL elements", {
 test_that("Echo: List with NA names", {
    x <- list(1, 2)
    names(x)[1] <- "a"
-   expect_identical(juliaEcho(x), list(2, a = 1))
+   expect_identical(juliaEcho(x), x)
 
    y <- list(1, 2)
    names(y) <- c(NA_character_, NA_character_)
-   expect_identical(juliaEcho(y), c(1, 2))
+   expect_identical(juliaEcho(y), y)
 
    z <- list(1, 2, 3)
    names(z) <- c("", NA_character_, "c")
-   expect_identical(juliaEcho(z), list(1, 2, c = 3))
+   expect_identical(juliaEcho(z), z)
 })
 
 
